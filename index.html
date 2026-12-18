@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landschaftsbau und Baumpflege in Neubrandenburg | Krüger Landschaftsbau</title>
+<meta name="description" content="Krüger Landschaftsbau in Neubrandenburg: Baumpflege, Baumfällung, Wurzelstockfräsen, Heckenschneiden, Häckselarbeiten und Galabau mit festem Ansprechpartner.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { gold: '#BF9525', forest: '#1F3B2D', moss: '#4F8C2F', ink: '#1E2420', paper: '#F6F5F1' },
+  fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+}}}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  /* Reveal-Effekte: Elemente sind sichtbar, sobald JS aktiv ist; Animation nur als Zusatz */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  html, body { overflow-x: clip; }
+  /* Texte kommen von der Seite herein */
+  .reveal.from-right { transform: translateX(90px); }
+  .reveal.from-left { transform: translateX(-90px); }
+  .reveal.from-right.in, .reveal.from-left.in { transform: none; }
+
+  /* Text färbt sich beim Scrollen Wort für Wort ein */
+  [data-ink] .w { color: #b9bdb5; transition: color .45s ease; }
+  [data-ink="h"] .w.on { color: #1F3B2D; }
+  [data-ink="p"] .w.on { color: #454c47; }
+
+  /* Bewertungskarten: größer und schräg beim Drüberfahren */
+  .reviews { perspective: 1200px; }
+  .review { transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s, opacity .5s, filter .5s; will-change: transform; position: relative; }
+  .reviews > div:nth-child(1) { --rot: -2.5deg; }
+  .reviews > div:nth-child(2) { --rot: 2deg; }
+  .reviews > div:nth-child(3) { --rot: -2deg; }
+  .review:active { transform: translateY(-6px) scale(1.03) rotate(var(--rot, -1deg)); }
+  @media (hover: hover) {
+    .reviews:hover .review { opacity: .55; transform: scale(.96); filter: saturate(.75); }
+    .reviews .review:hover { opacity: 1; filter: none; z-index: 2;
+      transform: translateY(-12px) scale(1.07) rotate(var(--rot, -2deg)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      box-shadow: 0 30px 50px -18px rgba(31,59,45,.5); }
+  }
+
+  /* FAQ als Pflanzlöcher im Rasen */
+  .lawn { border-radius: 20px; padding: 10px;
+    background: repeating-linear-gradient(90deg, #5f9a3a 0 28px, #6aa744 28px 56px); box-shadow: inset 0 -5px 0 rgba(0,0,0,.08); }
+  .hole-btn { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; text-align: left;
+    color: #f6ecda; font-weight: 600; padding: 1.15rem 1.6rem; border-radius: 60px; cursor: pointer;
+    background: radial-gradient(ellipse at 50% 0%, #170f08 0%, #2f2218 55%, #46321f 100%);
+    box-shadow: inset 0 14px 24px rgba(0,0,0,.7), inset 0 -4px 8px rgba(255,255,255,.07), 0 2px 0 rgba(255,255,255,.35);
+    transition: border-radius .5s cubic-bezier(.2,.8,.2,1), box-shadow .4s, padding .4s, transform .4s; }
+  .hole-btn:hover { box-shadow: inset 0 20px 30px rgba(0,0,0,.8), inset 0 -4px 8px rgba(255,255,255,.07), 0 2px 0 rgba(255,255,255,.35); transform: scale(1.012); }
+  .hole-btn:focus-visible { outline: 3px solid #BF9525; outline-offset: 3px; }
+  .hole.open .hole-btn { border-radius: 30px 30px 14px 14px; padding-top: 1.35rem; padding-bottom: 1.35rem; }
+  .sprout { flex: none; width: 2.4rem; height: 2.4rem; overflow: visible; transform-origin: 50% 100%; transform: scale(.38); opacity: .55;
+    transition: transform .6s cubic-bezier(.3,1.4,.4,1), opacity .4s; }
+  .hole-btn:hover .sprout { transform: scale(.75) rotate(-4deg); opacity: 1; }
+  .hole.open .sprout { transform: scale(1.15) rotate(3deg); opacity: 1; }
+  .hole-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.2,.8,.2,1); }
+  .hole.open .hole-panel { grid-template-rows: 1fr; }
+  .hole-panel > div { overflow: hidden; }
+  .hole-answer { margin: .7rem .3rem .2rem; padding: 1.1rem 1.4rem; border-radius: 14px; background: #fbf8f1; border-left: 4px solid #4F8C2F; color: rgba(30,36,32,.8);
+    opacity: 0; transform: translateY(30px) scale(.96); transform-origin: 50% 100%; transition: opacity .5s .12s, transform .6s .12s cubic-bezier(.2,.8,.2,1); }
+  .hole.open .hole-answer { opacity: 1; transform: none; }
+  @media (hover: hover) {
+    .lawn { position: relative; }
+    .lawn.open { z-index: 6; border-radius: 20px 20px 0 0; box-shadow: none; }
+    .hole.open .hole-btn { padding-top: 1.15rem; padding-bottom: 1.15rem; }
+    .lawn .hole-panel { position: absolute; left: 0; right: 0; top: 100%;
+      background: repeating-linear-gradient(90deg, #5f9a3a 0 28px, #6aa744 28px 56px);
+      border-radius: 0 0 20px 20px; box-shadow: 0 26px 40px -16px rgba(0,0,0,.4); }
+    .lawn .hole-answer { margin: .1rem 10px 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal.from-right, .reveal.from-left { transform: none; }
+    .review, .hole-btn, .sprout, .hole-panel, .hole-answer, [data-ink] .w, .photo, .bul, .tile, .tile-ico { transition: none; }
+    .bul { transform: none; }
+    .photo:hover .art svg g, .tile:hover .tile-ico { animation: none; }
+    [data-ink] .w { color: inherit; }
+  }
+
+  /* Leistungsblöcke: Fotos als aufgeklebte Abzüge, nichts beschnitten */
+  .svc { border-radius: 28px; padding: 2.2rem 1.4rem; }
+  @media (min-width: 768px) { .svc { padding: 3rem 3.2rem; } }
+  .svc-sage { background: #E8F0DF; }
+  .svc-sand { background: #F3EAD9; }
+  .photo { position: relative; background: #fff; padding: 12px 12px 46px; max-width: 440px; margin: 0 auto;
+    box-shadow: 0 18px 36px -14px rgba(31,59,45,.45); transform: rotate(var(--tilt, 0deg));
+    transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s; }
+  .photo:hover { transform: rotate(0deg) scale(1.035); box-shadow: 0 28px 48px -14px rgba(31,59,45,.5); }
+  .photo img { display: block; width: 100%; height: auto; }
+  .photo figcaption { position: absolute; left: 0; right: 0; bottom: 13px; text-align: center; font-weight: 600; font-size: .92rem; color: #1F3B2D; }
+  .photo::before { content: ""; position: absolute; top: -13px; left: 50%; width: 96px; height: 26px; transform: translateX(-50%) rotate(-3deg);
+    background: rgba(191,149,37,.38); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .sticker { position: absolute; right: -10px; top: 34px; z-index: 3; transform: rotate(6deg); background: #1F3B2D; color: #fff; font-weight: 700; font-size: .85rem;
+    padding: .45rem .9rem; border-radius: 999px; box-shadow: 0 8px 18px -6px rgba(0,0,0,.45); }
+  .sticker-gold { background: #BF9525; right: auto; left: -8px; top: -16px; bottom: auto; transform: rotate(-5deg); }
+  .photo-stack { position: relative; max-width: 460px; margin: 0 auto; padding-bottom: 5rem; }
+  .photo-stack .photo { max-width: none; }
+  .photo-stack .photo-small { position: absolute; width: 48%; right: -14px; bottom: 0; z-index: 2; padding: 8px 8px 34px; }
+  .photo-stack .photo:not(.photo-small) figcaption { text-align: left; padding-left: 14px; }
+  .photo-stack .photo-small figcaption { font-size: .78rem; bottom: 8px; }
+  .photo-stack .photo-small::before { width: 60px; height: 18px; top: -9px; }
+  @media (max-width: 767px) { .photo-stack .photo-small { right: -4px; } .sticker { right: -2px; } .sticker-gold { left: -2px; } }
+
+  /* Aufzählungszeichen wachsen beim Einblenden */
+  .bul { flex: none; width: 1.7rem; height: 1.7rem; transform: scale(0) rotate(-25deg); transform-origin: 50% 100%;
+    transition: transform .7s cubic-bezier(.3,1.6,.4,1); transition-delay: calc(var(--i, 0) * .15s + .45s); }
+  .reveal.in .bul { transform: none; }
+
+  /* Gezeichnete Szenen, solange es für eine Leistung kein Kundenfoto gibt */
+  .art { display: block; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; background: #eef6ea; }
+  .art svg { display: block; width: 100%; height: 100%; }
+  .photo:hover .art svg g { animation: wiggle .8s ease; transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes wiggle { 0%,100% { rotate: 0deg } 25% { rotate: -4deg } 55% { rotate: 3.5deg } 80% { rotate: -2deg } }
+
+  /* Weitere Leistungen: Kacheln mit kleinen Zeichnungen */
+  .tile { height: 100%; background: #fff; border: 2px solid transparent; border-radius: 22px; padding: 1.8rem 1.5rem 1.9rem; text-align: center; outline: none;
+    box-shadow: 0 6px 18px -10px rgba(31,59,45,.35); transition: transform .45s cubic-bezier(.2,.9,.3,1.3), box-shadow .4s, background .4s, border-color .4s; }
+  .tile-ico { width: 4.4rem; height: 4.4rem; margin: 0 auto 1rem; display: block; transition: transform .5s cubic-bezier(.3,1.6,.4,1); }
+  .tile:hover, .tile:focus-visible, .tile:active { transform: translateY(-9px) rotate(var(--tilt, 1.5deg)) scale(1.04); background: #F1F8E8; border-color: #6FBF3F; box-shadow: 0 24px 34px -16px rgba(31,59,45,.5); }
+  .tile:hover .tile-ico, .tile:focus-visible .tile-ico, .tile:active .tile-ico { transform: scale(1.18); animation: wiggle .7s ease; }
+
+  /* Garten-Sequenz: Bildfolge wird beim Scrollen auf ein Canvas gezeichnet */
+  .seq-wrap { height: 400vh; position: relative; }
+  .seq-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #1F3B2D; }
+  .seq-stick canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .seq-shade { position: absolute; inset: 0 0 auto 0; height: 45%; pointer-events: none;
+    background: linear-gradient(180deg, rgba(20,38,28,.70) 0%, rgba(20,38,28,0) 100%); }
+  .seq-texts { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start;
+    padding: 6.5rem 1.25rem 0; pointer-events: none; }
+  .seq-line { position: absolute; max-width: 44rem; text-align: center; color: #fff; opacity: 0;
+    font-weight: 700; line-height: 1.15; font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+    text-shadow: 0 2px 18px rgba(0,0,0,.45); transform: translateY(12px); will-change: opacity, transform; }
+  .seq-line.seq-h1 { font-size: clamp(1.55rem, 3.7vw, 2.9rem); max-width: 52rem; }
+  @media (max-aspect-ratio: 1/1) {
+    .seq-shade { display: none; }
+    .seq-texts { padding-top: 5.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+    .seq-wrap { height: 100vh; }
+  }
+</style>
+</head>
+<body class="font-sans text-ink bg-paper antialiased">
+
+<!-- Sticky Header -->
+<header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-b border-black/5">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center"><img src="img/logo.png" alt="Krüger Landschaftsbau Logo" class="h-9 w-auto"></a>
+    <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+      <a href="#leistungen" class="hover:text-gold">Leistungen</a>
+      <a href="#ueberuns" class="hover:text-gold">Über uns</a>
+      <a href="#bewertungen" class="hover:text-gold">Bewertungen</a>
+      <a href="#faq" class="hover:text-gold">FAQ</a>
+      <a href="#kontakt" class="hover:text-gold">Kontakt</a>
+    </nav>
+    <a href="tel:01751970535" class="inline-flex items-center gap-2 bg-forest text-white text-sm font-semibold px-4 py-2.5 rounded-[4px] hover:bg-gold transition-colors">Jetzt anrufen</a>
+  </div>
+</header>
+
+<!-- Garten-Sequenz: verwilderter Garten wird beim Scrollen gepflegt und neu gestaltet -->
+<section id="top" aria-label="Scroll-Animation: Ein verwilderter Garten wird gepflegt und neu gestaltet">
+  <div class="seq-wrap" id="seqWrap">
+    <div class="seq-stick">
+      <canvas id="seqCanvas" role="img" aria-label="Luftbild eines Gartens in Neubrandenburg: erst verwildert, dann gemäht und geschnitten, zum Schluss mit neuer Terrasse, Pergola und Staudenbeet"></canvas>
+      <noscript><img src="sequenz/d/188.jpg" alt="Gepflegter Garten mit Terrasse, Pergola und Staudenbeet" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></noscript>
+      <div class="seq-shade"></div>
+      <div class="seq-texts">
+        <h1 class="seq-line seq-h1" data-in="0" data-out="0.2">Verwilderter Garten? Wir bringen ihn in Form: Landschaftsbau und Baumpflege in Neubrandenburg</h1>
+        <p class="seq-line" data-in="0.36" data-out="0.62">Rasen gemäht, Hecke geschnitten, Büsche in Form.</p>
+        <p class="seq-line" data-in="0.86" data-out="2">Danach gestalten wir Ihre Außenanlage neu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Einstieg nach der Sequenz -->
+<section class="py-16 md:py-24 bg-white">
+  <div class="max-w-3xl mx-auto px-5 text-center">
+    <h2 data-ink="h" class="reveal text-3xl md:text-4xl font-bold leading-tight text-forest">Garten- und Landschaftsbau nachhaltig gestalten</h2>
+    <p class="reveal mt-5 text-lg text-ink/80">Ihr Experte für professionelle Baumpflege, sichere Fällungen und modernen Landschaftsbau. Substanz bewahren. Nachhaltig gestalten. Mit Verlässlichkeit.</p>
+    <div class="reveal mt-8 flex flex-wrap justify-center gap-4">
+      <a href="#kontakt" class="bg-gold text-white font-semibold px-6 py-3.5 rounded-[4px] hover:bg-forest transition-colors">Angebot erhalten</a>
+      <a href="tel:01751970535" class="border-2 border-forest text-forest font-semibold px-6 py-3 rounded-[4px] hover:bg-forest hover:text-white transition-colors">0175 / 197 05 35</a>
+    </div>
+  </div>
+</section>
+
+<!-- Trust-Leiste -->
+<section class="bg-forest text-white">
+  <div class="max-w-6xl mx-auto px-5 py-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-center md:text-left">
+    <p class="font-semibold">Kundennähe: fester Ansprechpartner</p>
+    <p class="font-semibold">Verlässlichkeit: Termintreue</p>
+    <p class="font-semibold">Sauberkeit: eigene Technik</p>
+  </div>
+</section>
+
+<!-- Leistungen: jede Leistung als eigene Sektion -->
+<section id="leistungen" class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="reveal from-right max-w-2xl">
+      <h2 data-ink="h" class="text-3xl md:text-4xl font-bold text-forest">Unsere Leistungen</h2>
+      <p data-ink="p" class="mt-4 text-ink/75">Von der Baumpflege bis zur fertigen Außenanlage aus einer Hand.</p>
+    </div>
+
+    <div class="svc svc-sage mt-14 grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal from-left order-2 md:order-1">
+        <figure class="photo" style="--tilt:-2.5deg"><img src="img/baumfaellung.jpg" alt="Baumpflege per Hubsteiger durch Krüger Landschaftsbau in Neubrandenburg" width="500" height="500"><figcaption>Baumpflege per Hubsteiger</figcaption></figure>
+      </div>
+      <div class="reveal from-right order-1 md:order-2">
+        <h3 class="text-2xl md:text-3xl font-bold text-forest">Baumpflege und Baumfällung</h3>
+        <p class="mt-3 text-ink/80 text-lg">Ein Baum ist ein Lebewesen mit Geschichte. Wir erhalten seine Vitalität durch fachgerechte Kronenpflege und holen Totholz heraus, bevor es gefährlich wird. Muss ein Baum weichen, tragen wir ihn sicher ab, auch bei schwierigen Platzverhältnissen.</p>
+        <ul class="mt-6 space-y-3 text-ink/85">
+          <li class="flex items-center gap-3" style="--i:0"><svg class="bul" viewBox="0 0 24 24" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8" stroke-width="2.6"/><path d="M12 2l7 9h-3.5l5 7H3.5l5-7H5z" fill="#6FBF3F"/></svg><span>Kronenpflege und Totholzbeseitigung</span></li><li class="flex items-center gap-3" style="--i:1"><svg class="bul" viewBox="0 0 24 24" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8" stroke-width="2.6"/><path d="M12 2l7 9h-3.5l5 7H3.5l5-7H5z" fill="#6FBF3F"/></svg><span>Baumfällung jeder Größe</span></li><li class="flex items-center gap-3" style="--i:2"><svg class="bul" viewBox="0 0 24 24" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8" stroke-width="2.6"/><path d="M12 2l7 9h-3.5l5 7H3.5l5-7H5z" fill="#6FBF3F"/></svg><span>Sicherer Abtrag auch bei engen Platzverhältnissen</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="svc svc-sand mt-10 grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal from-left">
+        <h3 class="text-2xl md:text-3xl font-bold text-forest">Notfällung und Sturmschadenbeseitigung</h3>
+        <p class="mt-3 text-ink/80 text-lg">Wenn ein Sturm Bäume knickt oder ein Baum zur Gefahr wird, darf nichts liegen bleiben. Wir sind bei Gefahr im Verzug da, tragen Bäume jeder Größe sicher ab und räumen den Sturmschaden weg.</p>
+        <ul class="mt-6 space-y-3 text-ink/85">
+          <li class="flex items-center gap-3" style="--i:0"><svg class="bul" viewBox="0 0 24 24" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8" stroke-width="2.6"/><path d="M12 2l7 9h-3.5l5 7H3.5l5-7H5z" fill="#6FBF3F"/></svg><span>Einsatz bei Gefahr im Verzug</span></li><li class="flex items-center gap-3" style="--i:1"><svg class="bul" viewBox="0 0 24 24" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8" stroke-width="2.6"/><path d="M12 2l7 9h-3.5l5 7H3.5l5-7H5z" fill="#6FBF3F"/></svg><span>Sicherer Abtrag, auch bei schwierigen Platzverhältnissen</span></li><li class="flex items-center gap-3" style="--i:2"><svg class="bul" viewBox="0 0 24 24" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8" stroke-width="2.6"/><path d="M12 2l7 9h-3.5l5 7H3.5l5-7H5z" fill="#6FBF3F"/></svg><span>Sturmschadenbeseitigung</span></li>
+        </ul>
+      </div>
+      <div class="reveal from-right">
+        <figure class="photo" style="--tilt:2deg"><div class="art" role="img" aria-label="Zeichnung: sturm"><svg viewBox="0 0 400 400" aria-hidden="true">
+<defs><linearGradient id="sky-sturm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f5"/><stop offset="1" stop-color="#eef6ea"/></linearGradient></defs>
+<rect width="400" height="400" fill="url(#sky-sturm)"/>
+<circle cx="322" cy="78" r="30" fill="#f6d36b"/>
+<ellipse cx="90" cy="82" rx="46" ry="16" fill="#fff" opacity=".9"/><ellipse cx="124" cy="72" rx="30" ry="14" fill="#fff" opacity=".9"/>
+<path d="M0 300 C90 270 200 290 400 262 V400 H0z" fill="#7cc24c"/><path d="M0 340 C120 318 260 340 400 316 V400 H0z" fill="#5fae34"/>
+<g transform="translate(88 96) scale(5)" fill="none" stroke="#1F3B2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 28a8 8 0 0 1 2-15 10 10 0 0 1 19 3 7 7 0 0 1-1 12z" fill="#d8e0d6"/><path d="M26 26l-6 9h5l-3 9 10-13h-6l4-5z" fill="#BF9525"/></g></svg></div><figcaption>Notfällung</figcaption><span class="sticker">Bei Gefahr im Verzug</span></figure>
+      </div>
+    </div>
+
+    <div class="svc svc-sage mt-10 grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal from-left order-2 md:order-1">
+        <div class="photo-stack">
+          <figure class="photo" style="--tilt:2deg"><img src="img/galabau1.jpg" alt="Fertige Terrasse und Gartenanlage von Krüger Landschaftsbau in Neubrandenburg" width="500" height="500"><figcaption>Terrasse und Garten</figcaption></figure>
+          <figure class="photo photo-small" style="--tilt:-5deg"><img src="img/img5516.jpeg" alt="Erdarbeiten und Pflaster von Krüger Landschaftsbau in Neubrandenburg" width="500" height="500"><figcaption>Erdarbeiten</figcaption></figure>
+          <span class="sticker sticker-gold">Von der Planung bis zur Umsetzung</span>
+        </div>
+      </div>
+      <div class="reveal from-right order-1 md:order-2">
+        <h3 class="text-2xl md:text-3xl font-bold text-forest">Galabau und Erdarbeiten</h3>
+        <p class="mt-3 text-ink/80 text-lg">Aus Rohboden wird Garten. Von der Planung bis zur Umsetzung gestalten wir Ihre Außenanlagen nachhaltig und modern. Wir bereiten Ihren Baugrund professionell vor und heben präzise aus, bevor planiert, gepflastert und gepflanzt wird.</p>
+        <ul class="mt-6 space-y-3 text-ink/85">
+          <li class="flex items-center gap-3" style="--i:0"><svg class="bul" viewBox="0 0 24 24" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20c2-9 6-12 10-12s8 3 10 12z" fill="#8a5d38"/><ellipse cx="12" cy="9.5" rx="2.6" ry="1.3" fill="#3a2414" stroke="none"/><path d="M6 20l-1-2M18 20l1-2M12 20v-2" stroke="#5b3a20" stroke-width="1.6"/></svg><span>Baufeldräumung</span></li><li class="flex items-center gap-3" style="--i:1"><svg class="bul" viewBox="0 0 24 24" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20c2-9 6-12 10-12s8 3 10 12z" fill="#8a5d38"/><ellipse cx="12" cy="9.5" rx="2.6" ry="1.3" fill="#3a2414" stroke="none"/><path d="M6 20l-1-2M18 20l1-2M12 20v-2" stroke="#5b3a20" stroke-width="1.6"/></svg><span>Erdarbeiten und Modellierung</span></li><li class="flex items-center gap-3" style="--i:2"><svg class="bul" viewBox="0 0 24 24" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20c2-9 6-12 10-12s8 3 10 12z" fill="#8a5d38"/><ellipse cx="12" cy="9.5" rx="2.6" ry="1.3" fill="#3a2414" stroke="none"/><path d="M6 20l-1-2M18 20l1-2M12 20v-2" stroke="#5b3a20" stroke-width="1.6"/></svg><span>Präzise Aushub- und Planierungsarbeiten</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="svc svc-sand mt-10 grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal from-left">
+        <h3 class="text-2xl md:text-3xl font-bold text-forest">Zaunbau</h3>
+        <p class="mt-3 text-ink/80 text-lg">Ein Zaun zieht Grenzen und gibt Sicherheit. Wir setzen ihn sauber und passend zu Ihrem Grundstück, ob am Wohnhaus oder auf dem Betriebsgelände.</p>
+        <ul class="mt-6 space-y-3 text-ink/85">
+          <li class="flex items-center gap-3" style="--i:0"><svg class="bul" viewBox="0 0 48 48" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 40V16l3-4 3 4v24M17 40V16l3-4 3 4v24M27 40V16l3-4 3 4v24M37 40V16l3-4 3 4v24" fill="#d9b98a"/><path d="M4 22h40M4 33h40" stroke="#7a5232" stroke-width="3"/></svg><span>Zaunbau für Privatgrundstücke</span></li><li class="flex items-center gap-3" style="--i:1"><svg class="bul" viewBox="0 0 48 48" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 40V16l3-4 3 4v24M17 40V16l3-4 3 4v24M27 40V16l3-4 3 4v24M37 40V16l3-4 3 4v24" fill="#d9b98a"/><path d="M4 22h40M4 33h40" stroke="#7a5232" stroke-width="3"/></svg><span>Zaunbau für Betriebsgelände</span></li><li class="flex items-center gap-3" style="--i:2"><svg class="bul" viewBox="0 0 48 48" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 40V16l3-4 3 4v24M17 40V16l3-4 3 4v24M27 40V16l3-4 3 4v24M37 40V16l3-4 3 4v24" fill="#d9b98a"/><path d="M4 22h40M4 33h40" stroke="#7a5232" stroke-width="3"/></svg><span>Passend zur Außenanlage</span></li>
+        </ul>
+      </div>
+      <div class="reveal from-right">
+        <figure class="photo" style="--tilt:2.4deg"><div class="art" role="img" aria-label="Zeichnung: zaun"><svg viewBox="0 0 400 400" aria-hidden="true">
+<defs><linearGradient id="sky-zaun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f5"/><stop offset="1" stop-color="#eef6ea"/></linearGradient></defs>
+<rect width="400" height="400" fill="url(#sky-zaun)"/>
+<circle cx="322" cy="78" r="30" fill="#f6d36b"/>
+<ellipse cx="90" cy="82" rx="46" ry="16" fill="#fff" opacity=".9"/><ellipse cx="124" cy="72" rx="30" ry="14" fill="#fff" opacity=".9"/>
+<path d="M0 300 C90 270 200 290 400 262 V400 H0z" fill="#7cc24c"/><path d="M0 340 C120 318 260 340 400 316 V400 H0z" fill="#5fae34"/>
+<g transform="translate(88 96) scale(5)" fill="none" stroke="#1F3B2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 40V16l3-4 3 4v24M17 40V16l3-4 3 4v24M27 40V16l3-4 3 4v24M37 40V16l3-4 3 4v24" fill="#d9b98a"/><path d="M4 22h40M4 33h40" stroke="#7a5232" stroke-width="3"/></g></svg></div><figcaption>Zaunbau</figcaption></figure>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Weitere Leistungen -->
+<section id="weitere-leistungen" class="pb-20 md:pb-28">
+  <div class="max-w-6xl mx-auto px-5">
+    <h2 data-ink="h" class="reveal text-3xl md:text-4xl font-bold text-forest max-w-2xl">Weitere Leistungen</h2>
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+      <div class="reveal" style="transition-delay:0.00s">
+        <div class="tile" tabindex="0" style="--tilt:-1.8deg">
+          <svg class="tile-ico" viewBox="0 0 48 48" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 22v9c0 5 26 5 26 0v-9" fill="#b8905f"/><ellipse cx="24" cy="22" rx="13" ry="6" fill="#e0c294"/><ellipse cx="24" cy="22" rx="7" ry="3" stroke="#8a6238"/><path d="M13 35l-6 7M35 35l6 7M24 37v7" stroke="#7a5232" stroke-width="3"/></svg>
+          <h3 class="font-bold text-forest text-xl leading-snug">Wurzelstock fräsen</h3>
+          <p class="mt-2 text-ink/75">Der Baum ist weg, der Stumpf steht im Weg. Wir fräsen ihn aus, damit die Fläche wieder frei wird.</p>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.10s">
+        <div class="tile" tabindex="0" style="--tilt:1.4deg">
+          <svg class="tile-ico" viewBox="0 0 48 48" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="15" width="38" height="23" rx="8" fill="#5fae34"/><path d="M10 24h28" stroke="#9be05f" stroke-dasharray="1 5"/><path d="M35 5l-6 9M41 7l-8 7" stroke="#BF9525"/></svg>
+          <h3 class="font-bold text-forest text-xl leading-snug">Heckenschneiden</h3>
+          <p class="mt-2 text-ink/75">Präzise Formschnitte für dichte, gerade Hecken in Privatgärten und auf Betriebsgeländen.</p>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.20s">
+        <div class="tile" tabindex="0" style="--tilt:-1.2deg">
+          <svg class="tile-ico" viewBox="0 0 48 48" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 41l9-14 7-5 8 6 6-8 10 21z" fill="#d6aa6a"/><rect x="14" y="32" width="5" height="2.5" rx="1" fill="#a97b3f" stroke="none"/><rect x="26" y="34" width="6" height="2.5" rx="1" fill="#a97b3f" stroke="none"/><rect x="34" y="29" width="5" height="2.5" rx="1" fill="#a97b3f" stroke="none"/></svg>
+          <h3 class="font-bold text-forest text-xl leading-snug">Häckselarbeiten</h3>
+          <p class="mt-2 text-ink/75">Äste und Grünschnitt zerkleinern wir direkt vor Ort. Als Mulch im Garten oder fachgerecht entsorgt.</p>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.00s">
+        <div class="tile" tabindex="0" style="--tilt:1.9deg">
+          <svg class="tile-ico" viewBox="0 0 48 48" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 44V22M24 36c-6 0-9-3-9-8 6 0 9 3 9 8M24 32c6 0 9-3 9-8-6 0-9 3-9 8" fill="#6FBF3F"/><circle cx="24" cy="14" r="4" fill="#BF9525"/><circle cx="24" cy="6.5" r="3.5" fill="#f2c94c"/><circle cx="31.5" cy="14" r="3.5" fill="#f2c94c"/><circle cx="16.5" cy="14" r="3.5" fill="#f2c94c"/><circle cx="24" cy="21.5" r="3.5" fill="#f2c94c"/></svg>
+          <h3 class="font-bold text-forest text-xl leading-snug">Gartenpflege und Gewerbe-Objekte</h3>
+          <p class="mt-2 text-ink/75">Wir begleiten Ihren Garten und pflegen auch Außenanlagen von Betrieben.</p>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.10s">
+        <div class="tile" tabindex="0" style="--tilt:-1.5deg">
+          <svg class="tile-ico" viewBox="0 0 48 48" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="17" height="9" rx="1.5" fill="#cf8666"/><rect x="24" y="10" width="19" height="9" rx="1.5" fill="#bfc3bc"/><rect x="5" y="21" width="9" height="9" rx="1.5" fill="#bfc3bc"/><rect x="16" y="21" width="17" height="9" rx="1.5" fill="#cf8666"/><rect x="35" y="21" width="8" height="9" rx="1.5" fill="#bfc3bc"/><rect x="5" y="32" width="17" height="9" rx="1.5" fill="#cf8666"/><rect x="24" y="32" width="19" height="9" rx="1.5" fill="#bfc3bc"/></svg>
+          <h3 class="font-bold text-forest text-xl leading-snug">Pflasterarbeiten</h3>
+          <p class="mt-2 text-ink/75">Wege und Flächen sauber verlegt, bis zum letzten eingefegten Stein.</p>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.20s">
+        <div class="tile" tabindex="0" style="--tilt:1.2deg">
+          <svg class="tile-ico" viewBox="0 0 48 48" fill="none" stroke="#1F3B2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 42L24 7l17 35" /><path d="M24 7v6M19 16v18M29 16v18"/><rect x="16" y="34" width="16" height="4.5" rx="2" fill="#BF9525"/><circle cx="24" cy="6" r="2.5" fill="#6FBF3F"/></svg>
+          <h3 class="font-bold text-forest text-xl leading-snug">Spielplatzbau</h3>
+          <p class="mt-2 text-ink/75">Vom vorbereiteten Untergrund bis zum fertigen Spielbereich.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Warum wir -->
+<section class="py-20 md:py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-5">
+    <h2 data-ink="h" class="reveal text-3xl md:text-4xl font-bold text-forest max-w-2xl">Ihr Partner im Landschaftsbau und der Landschaftspflege</h2>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <div class="reveal from-right rounded-[4px] border-l-4 border-gold bg-paper p-7" style="transition-delay:0.00s">
+        <h3 class="text-lg font-bold text-forest">Kundennähe</h3>
+        <p class="mt-2 text-ink/75">Ein fester Ansprechpartner begleitet Sie von der kostenlosen Besichtigung über das Angebot bis zu den Arbeiten.</p>
+      </div>
+      <div class="reveal from-right rounded-[4px] border-l-4 border-gold bg-paper p-7" style="transition-delay:0.12s">
+        <h3 class="text-lg font-bold text-forest">Verlässlichkeit</h3>
+        <p class="mt-2 text-ink/75">Wenn wir einen Termin zusagen, sind wir da. Pünktlich und professionell.</p>
+      </div>
+      <div class="reveal from-right rounded-[4px] border-l-4 border-gold bg-paper p-7" style="transition-delay:0.24s">
+        <h3 class="text-lg font-bold text-forest">Sauberkeit</h3>
+        <p class="mt-2 text-ink/75">Dank eigener Technik und hohem Qualitätsanspruch hinterlassen wir Ihr Grundstück in einem Zustand, der begeistert.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA-Block Mitte -->
+<section class="bg-forest text-white">
+  <div class="max-w-6xl mx-auto px-5 py-16 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+    <div class="reveal">
+      <h2 class="text-3xl font-bold">Sie haben ein Vorhaben im Garten?</h2>
+      <p class="mt-2 text-white/80">Wir besichtigen kostenlos vor Ort und erstellen ein verbindliches Angebot.</p>
+    </div>
+    <div class="reveal flex flex-wrap gap-4">
+      <a href="tel:01751970535" class="bg-gold text-white font-semibold px-6 py-3.5 rounded-[4px] hover:bg-white hover:text-forest transition-colors">Jetzt anrufen</a>
+      <a href="#kontakt" class="border-2 border-white text-white font-semibold px-6 py-3 rounded-[4px] hover:bg-white hover:text-forest transition-colors">Angebot anfragen</a>
+    </div>
+  </div>
+</section>
+
+<!-- Referenzen -->
+<section class="py-20 md:py-24">
+  <div class="max-w-6xl mx-auto px-5">
+    <h2 data-ink="h" class="reveal text-3xl md:text-4xl font-bold text-forest">Eindrücke aus unserem Alltag</h2>
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <figure class="reveal"><img src="img/img8367.jpeg" alt="Projekt Krüger Landschaftsbau Neubrandenburg" class="w-full aspect-square object-cover rounded-[4px]"></figure>
+      <figure class="reveal"><img src="img/img5516.jpeg" alt="Projekt Krüger Landschaftsbau Neubrandenburg" class="w-full aspect-square object-cover rounded-[4px]"></figure>
+      <figure class="reveal"><img src="img/galabau1.jpg" alt="Projekt Krüger Landschaftsbau Neubrandenburg" class="w-full aspect-square object-cover rounded-[4px]"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Über uns -->
+<section id="ueberuns" class="py-20 md:py-28 bg-white">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
+    <div class="reveal from-left">
+      <h2 data-ink="h" class="text-3xl md:text-4xl font-bold text-forest">Wer wir sind und wofür wir stehen</h2>
+      <p data-ink="p" class="mt-5 text-ink/75">Wir sind das Team von Landschaftsbau Krüger. Unser Antrieb ist es, die natürliche Schönheit und Substanz Ihrer Bestandsanlagen zu bewahren und gleichzeitig moderne, nachhaltige Akzente zu setzen.</p>
+      <p data-ink="p" class="mt-4 text-ink/75">Als inhabergeführter Betrieb liegt es in unserem größten Interesse, Sie als Kunden maximal zufriedenzustellen. Wir arbeiten transparent, modern und immer mit Blick auf die individuellen Wünsche unserer Kunden, egal ob im privaten Garten oder auf dem Betriebsgelände.</p>
+      <p data-ink="p" class="mt-4 text-ink/75">Unsere Kundschaft besteht zu etwa 70 Prozent aus Privatkunden und zu etwa 30 Prozent aus gewerblichen Kunden.</p>
+    </div>
+    <div class="reveal from-right">
+      <img src="img/img8367.jpeg" alt="Team Krüger Landschaftsbau bei der Arbeit" class="w-full max-w-[500px] aspect-square object-cover rounded-[4px]">
+      <p class="mt-4 text-sm text-ink/60">Inhaber: Mike Krüger</p>
+    </div>
+  </div>
+</section>
+
+<!-- Google-Bewertungen -->
+<section id="bewertungen" class="py-20 md:py-24">
+  <div class="max-w-6xl mx-auto px-5">
+    <h2 data-ink="h" class="reveal text-3xl md:text-4xl font-bold text-forest">Das sagen unsere Kunden</h2>
+    <p class="reveal mt-3 text-ink/70">Bewertungen von Google.</p>
+    <div class="reviews mt-12 grid md:grid-cols-3 gap-6">
+      <div class="reveal from-right">
+        <blockquote class="review bg-white rounded-[4px] p-7 shadow-sm h-full">
+          <p class="text-ink/80">„Wir können Hrn. Krüger und seine Arbeit uneingeschränkt weiterempfehlen. Pünktlich, ehrlich, sauber und zuverlässig.“</p>
+          <footer class="mt-5 text-sm font-semibold text-forest">Google-Bewertung</footer>
+        </blockquote>
+      </div>
+      <div class="reveal from-right" style="transition-delay:.12s">
+        <blockquote class="review bg-white rounded-[4px] p-7 shadow-sm h-full">
+          <p class="text-ink/80">„Herr Krüger ist ein absolut korrekter, verlässlicher Partner für jeden Bauherrn! Von der Angebotserstellung bis zum Einfegen der letzten Pflastersteine hat er mit seinen Mitarbeitern vorbildlich gearbeitet.“</p>
+          <footer class="mt-5 text-sm font-semibold text-forest">Renate S.</footer>
+        </blockquote>
+      </div>
+      <div class="reveal from-right" style="transition-delay:.24s">
+        <blockquote class="review bg-white rounded-[4px] p-7 shadow-sm h-full">
+          <p class="text-ink/80">„Sie waren sehr schnell und haben eine super Qualität abgeliefert. Auch das Angebot und die Terminabstimmung haben super schnell und unkompliziert funktioniert.“</p>
+          <footer class="mt-5 text-sm font-semibold text-forest">Marie H.</footer>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-20 md:py-24 bg-white">
+  <div class="max-w-3xl mx-auto px-5">
+    <h2 data-ink="h" class="reveal text-3xl md:text-4xl font-bold text-forest">Häufig gestellte Fragen</h2>
+    <div class="mt-10 space-y-4">
+      <div class="reveal lawn">
+        <div class="hole">
+          <button class="hole-btn" type="button" aria-expanded="false" aria-controls="faq1"><span>Arbeiten Sie auch für Privatpersonen oder nur für Unternehmen?</span><svg class="sprout" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 39 C20 30 20 22 20 13" stroke="#7fcf4a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M20 24 C9 24 5 16 7 9 C16 10 20 16 20 24Z" fill="#6FBF3F"/><path d="M20 18 C30 18 35 11 33 4 C24 5 20 10 20 18Z" fill="#8bd857"/></svg></button>
+          <div class="hole-panel" id="faq1" role="region"><div><p class="hole-answer">Wir sind für beide Seiten da. Unser Kundenstamm setzt sich zu etwa 70 Prozent aus Privatkunden und zu etwa 30 Prozent aus gewerblichen Kunden zusammen.</p></div></div>
+        </div>
+      </div>
+      <div class="reveal lawn">
+        <div class="hole">
+          <button class="hole-btn" type="button" aria-expanded="false" aria-controls="faq2"><span>Welche Leistungen deckt Krüger Landschaftsbau ab?</span><svg class="sprout" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 39 C20 30 20 22 20 13" stroke="#7fcf4a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M20 24 C9 24 5 16 7 9 C16 10 20 16 20 24Z" fill="#6FBF3F"/><path d="M20 18 C30 18 35 11 33 4 C24 5 20 10 20 18Z" fill="#8bd857"/></svg></button>
+          <div class="hole-panel" id="faq2" role="region"><div><p class="hole-answer">Baumpflege und Baumfällung, das Fräsen von Wurzelstöcken, Heckenschneiden und Häckselarbeiten. Außerdem Pflasterarbeiten, Zaunbau, Erdarbeiten, Baufeldräumung und Spielplatzbau.</p></div></div>
+        </div>
+      </div>
+      <div class="reveal lawn">
+        <div class="hole">
+          <button class="hole-btn" type="button" aria-expanded="false" aria-controls="faq3"><span>Wie läuft die Beauftragung ab?</span><svg class="sprout" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 39 C20 30 20 22 20 13" stroke="#7fcf4a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M20 24 C9 24 5 16 7 9 C16 10 20 16 20 24Z" fill="#6FBF3F"/><path d="M20 18 C30 18 35 11 33 4 C24 5 20 10 20 18Z" fill="#8bd857"/></svg></button>
+          <div class="hole-panel" id="faq3" role="region"><div><p class="hole-answer">In drei Schritten: Rückmeldung nach Ihrer Anfrage über Formular oder WhatsApp, anschließend ein Ortstermin bei Ihnen vor Ort, danach ein verbindliches Preisangebot.</p></div></div>
+        </div>
+      </div>
+      <div class="reveal lawn">
+        <div class="hole">
+          <button class="hole-btn" type="button" aria-expanded="false" aria-controls="faq4"><span>Was passiert mit dem anfallenden Schnittgut?</span><svg class="sprout" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 39 C20 30 20 22 20 13" stroke="#7fcf4a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M20 24 C9 24 5 16 7 9 C16 10 20 16 20 24Z" fill="#6FBF3F"/><path d="M20 18 C30 18 35 11 33 4 C24 5 20 10 20 18Z" fill="#8bd857"/></svg></button>
+          <div class="hole-panel" id="faq4" role="region"><div><p class="hole-answer">Äste und Grünschnitt zerkleinern wir direkt vor Ort. Das Material kann als Mulch im Garten verbleiben oder fachgerecht entsorgt werden.</p></div></div>
+        </div>
+      </div>
+      <div class="reveal lawn">
+        <div class="hole">
+          <button class="hole-btn" type="button" aria-expanded="false" aria-controls="faq5"><span>Habe ich während des Projekts einen festen Ansprechpartner?</span><svg class="sprout" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 39 C20 30 20 22 20 13" stroke="#7fcf4a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M20 24 C9 24 5 16 7 9 C16 10 20 16 20 24Z" fill="#6FBF3F"/><path d="M20 18 C30 18 35 11 33 4 C24 5 20 10 20 18Z" fill="#8bd857"/></svg></button>
+          <div class="hole-panel" id="faq5" role="region"><div><p class="hole-answer">Ja. Ein fester Ansprechpartner ist für Sie jederzeit sichtbar und direkt erreichbar.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Kontakt -->
+<section id="kontakt" class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12">
+    <div class="reveal">
+      <h2 class="text-3xl md:text-4xl font-bold text-forest">Angebot anfragen</h2>
+      <p class="mt-4 text-ink/75">Schreiben Sie uns Ihr Vorhaben. Wir melden uns kurzfristig, um einen Ortstermin zu vereinbaren.</p>
+      <div class="mt-8 space-y-2 text-ink/85">
+        <p><strong>Telefon:</strong> <a href="tel:01751970535" class="hover:text-gold">0175 / 197 05 35</a></p>
+        <p><strong>E-Mail:</strong> <a href="mailto:info@krueger-landschaftsbau.de" class="hover:text-gold">info@krueger-landschaftsbau.de</a></p>
+        <p><strong>Adresse:</strong> Neveriner Str. 13, 17034 Neubrandenburg</p>
+      </div>
+    </div>
+    <form class="reveal bg-white rounded-[4px] p-7 shadow-sm space-y-4" onsubmit="event.preventDefault(); this.querySelector('.ok').classList.remove('hidden');">
+      <input required name="name" placeholder="Vollständiger Name" class="w-full border border-black/15 rounded-[4px] px-4 py-3 focus:outline-none focus:border-gold">
+      <input required type="email" name="email" placeholder="E-Mail" class="w-full border border-black/15 rounded-[4px] px-4 py-3 focus:outline-none focus:border-gold">
+      <input type="tel" name="telefon" placeholder="Telefonnummer (wichtig für Rückfragen)" class="w-full border border-black/15 rounded-[4px] px-4 py-3 focus:outline-none focus:border-gold">
+      <select name="interesse" class="w-full border border-black/15 rounded-[4px] px-4 py-3 bg-white focus:outline-none focus:border-gold">
+        <option>Interesse auswählen</option>
+        <option>Baumpflege</option>
+        <option>Baumfällung</option>
+        <option>Wurzelstock-Fräsen</option>
+        <option>Gartenbau</option>
+        <option>Gartenpflege</option>
+        <option>Gewerbe-Objekt</option>
+        <option>Häckselarbeiten</option>
+      </select>
+      <textarea name="vorhaben" rows="4" placeholder="Ihr Vorhaben" class="w-full border border-black/15 rounded-[4px] px-4 py-3 focus:outline-none focus:border-gold"></textarea>
+      <button type="submit" class="w-full bg-gold text-white font-semibold py-3.5 rounded-[4px] hover:bg-forest transition-colors">Anfrage absenden</button>
+      <p class="ok hidden text-sm text-forest font-semibold">Danke, Ihre Anfrage ist angekommen. (Entwurf: Formular ist noch nicht angebunden.)</p>
+    </form>
+  </div>
+</section>
+
+<footer class="bg-forest text-white/80 text-sm">
+  <div class="max-w-6xl mx-auto px-5 py-10 flex flex-col md:flex-row md:justify-between gap-4">
+    <p>© 2026 Krüger Landschaftsbau, Neveriner Str. 13, 17034 Neubrandenburg</p>
+    <p><a href="#" class="hover:text-gold">Impressum</a> · <a href="#" class="hover:text-gold">Datenschutz</a></p>
+  </div>
+</footer>
+
+<script>
+  // Reveal beim Scrollen (IntersectionObserver)
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+  }
+
+  // Text färbt sich beim Scrollen Wort für Wort ein
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const inkEls = [...document.querySelectorAll('[data-ink]')];
+  inkEls.forEach((el) => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map((w) => '<span class="w">' + w + '</span>').join(' ');
+    el._w = [...el.children];
+    if (reduceMotion) el._w.forEach((w) => w.classList.add('on'));
+  });
+  function updateInk() {
+    const vh = window.innerHeight;
+    inkEls.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.5)));
+      const n = el._w.length;
+      el._w.forEach((w, k) => w.classList.toggle('on', p * (n + 1) > k + 0.5));
+    });
+  }
+  let inkTick = false;
+  window.addEventListener('scroll', () => { if (!inkTick) { inkTick = true; requestAnimationFrame(() => { updateInk(); inkTick = false; }); } }, { passive: true });
+  window.addEventListener('resize', updateInk);
+  updateInk();
+
+  // Bewertungskarten: leichte 3D-Neigung zur Maus
+  if (window.matchMedia('(hover: hover)').matches && !reduceMotion) {
+    document.querySelectorAll('.review').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 8).toFixed(2) + 'deg');
+        card.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 10).toFixed(2) + 'deg');
+      });
+      card.addEventListener('pointerleave', () => { card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); });
+    });
+  }
+
+  // FAQ: Pflanzloch geht beim Drüberfahren auf (Maus) oder per Klick/Tippen und bleibt dann offen
+  const lawns = [...document.querySelectorAll('.lawn')];
+  function setOpen(l, on) {
+    l.classList.toggle('open', on);
+    const hole = l.querySelector('.hole');
+    hole.classList.toggle('open', on);
+    hole.querySelector('.hole-btn').setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (!on) l.classList.remove('pinned');
+  }
+  lawns.forEach((l) => {
+    l.querySelector('.hole-btn').addEventListener('click', () => {
+      const wasPinned = l.classList.contains('pinned');
+      lawns.forEach((x) => { if (x !== l) setOpen(x, false); });
+      if (wasPinned) setOpen(l, false); else { l.classList.add('pinned'); setOpen(l, true); }
+    });
+    if (window.matchMedia('(hover: hover)').matches) {
+      l.addEventListener('mouseenter', () => {
+        clearTimeout(l._t);
+        l._t = setTimeout(() => { lawns.forEach((x) => { if (x !== l) setOpen(x, false); }); setOpen(l, true); }, 110);
+      });
+      l.addEventListener('mouseleave', () => {
+        clearTimeout(l._t);
+        if (!l.classList.contains('pinned')) setOpen(l, false);
+      });
+    }
+  });
+
+  // Garten-Sequenz: 188 Einzelbilder (A verwildert, B gepflegt bei Bild 93, C neu gestaltet)
+  // Flüssig durch: geglätteten Scroll-Fortschritt, Überblenden zwischen Nachbarbildern, vorab dekodierte Bilder
+  (function () {
+    const wrap = document.getElementById('seqWrap');
+    const canvas = document.getElementById('seqCanvas');
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const lines = [...wrap.querySelectorAll('.seq-line')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const COUNT = 188, B = 92;                      // Index 0 bis 187, Phase B bei Index 92
+    const dir = window.innerWidth < 768 ? 'sequenz/m/' : 'sequenz/d/';
+    const src = (i) => dir + String(i + 1).padStart(3, '0') + '.jpg';
+    const frames = new Array(COUNT);                // fertig dekodierte Bilder (ImageBitmap oder Image)
+    let target = reduce ? 1 : 0, shown = target, lastDrawn = -1, running = false;
+    let layout = null;
+
+    // Scroll-Fortschritt auf Bildposition (mit Nachkommastelle): Standbild A, Übergang 1, Standbild B, Übergang 2, Standbild C
+    function frameFor(p) {
+      if (p < 0.10) return 0;
+      if (p < 0.45) return ((p - 0.10) / 0.35) * B;
+      if (p < 0.55) return B;
+      if (p < 0.90) return B + ((p - 0.55) / 0.35) * (COUNT - 1 - B);
+      return COUNT - 1;
+    }
+
+    function size() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      layout = null; lastDrawn = -1; paint();
+    }
+
+    function computeLayout(img) {
+      const cw = canvas.width, ch = canvas.height, ir = img.width / img.height;
+      let w, h;
+      if (cw / ch >= 1) {                            // Querformat: Bild füllt die Fläche
+        if (cw / ch > ir) { w = cw; h = cw / ir; } else { h = ch; w = ch * ir; }
+      } else {                                        // Hochformat: Bild etwas größer als die Breite, Ränder leicht angeschnitten
+        w = cw * 1.45; h = w / ir;
+      }
+      const y = cw / ch >= 1 ? (ch - h) / 2 : Math.max((ch - h) / 2, ch * 0.22);
+      return { x: (cw - w) / 2, y, w, h, cw, ch };
+    }
+
+    // nächstes bereits fertiges Bild an oder unter Index i
+    function ready(i) { while (i > 0 && !frames[i]) i--; return frames[i] ? i : -1; }
+
+    function paint() {
+      const f = frameFor(shown);
+      const base = Math.floor(f), t = f - base;
+      const a = ready(base);
+      if (a < 0) return;
+      const key = a + (frames[base + 1] && a === base ? t : 0);
+      if (Math.abs(key - lastDrawn) < 0.002) return;
+      const L = layout || (layout = computeLayout(frames[a]));
+      if (L.w < L.cw || L.h < L.ch) { ctx.fillStyle = '#1F3B2D'; ctx.fillRect(0, 0, L.cw, L.ch); }
+      ctx.globalAlpha = 1;
+      ctx.drawImage(frames[a], L.x, L.y, L.w, L.h);
+      if (a === base && t > 0.01 && frames[base + 1]) {   // weiches Überblenden zum nächsten Bild
+        ctx.globalAlpha = t;
+        ctx.drawImage(frames[base + 1], L.x, L.y, L.w, L.h);
+        ctx.globalAlpha = 1;
+      }
+      lastDrawn = key;
+    }
+
+    function texts() {
+      lines.forEach((el) => {
+        const a = +el.dataset.in, b = +el.dataset.out, f = 0.06;
+        let o = Math.min(1, (shown - a) / f + (a === 0 ? 1 : 0), (b - shown) / f);
+        o = Math.max(0, Math.min(1, o));
+        if (el._o !== o) {
+          el._o = o;
+          el.style.opacity = o.toFixed(3);
+          el.style.transform = 'translate3d(0,' + ((1 - o) * 12).toFixed(1) + 'px,0)';
+        }
+      });
+    }
+
+    function readTarget() {
+      if (reduce) return;
+      const rect = wrap.getBoundingClientRect();
+      const total = wrap.offsetHeight - window.innerHeight;
+      target = Math.min(1, Math.max(0, -rect.top / total));
+    }
+
+    // rAF-Schleife: der angezeigte Fortschritt gleitet dem Scroll-Fortschritt weich hinterher
+    function loop() {
+      const d = target - shown;
+      shown = Math.abs(d) < 0.0004 ? target : shown + d * 0.14;
+      paint(); texts();
+      if (shown !== target) requestAnimationFrame(loop); else running = false;
+    }
+    function kick() { readTarget(); if (!running) { running = true; requestAnimationFrame(loop); } }
+
+    // Laden und dekodieren: zuerst Start-, Mittel- und Endbild, dann der Rest der Reihe nach
+    const order = [0, B, COUNT - 1];
+    for (let i = 1; i < COUNT; i++) if (i !== B && i !== COUNT - 1) order.push(i);
+    if (reduce) order.splice(0, order.length, COUNT - 1);
+    let next = 0;
+    function loadOne() {
+      if (next >= order.length) return;
+      const i = order[next++];
+      const img = new Image();
+      img.src = src(i);
+      const done = (bmp) => {
+        frames[i] = bmp;
+        if (reduce) { frames.fill(bmp); }
+        lastDrawn = -1; paint(); texts();
+        loadOne();
+      };
+      img.decode()
+        .then(() => (window.createImageBitmap ? createImageBitmap(img) : img))
+        .then(done, () => done(img));
+    }
+    for (let k = 0; k < 6; k++) loadOne();          // sechs Bilder gleichzeitig laden
+
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', () => { size(); kick(); });
+    size(); readTarget(); shown = target; paint(); texts();
+  })();
+</script>
+</body>
+</html>
